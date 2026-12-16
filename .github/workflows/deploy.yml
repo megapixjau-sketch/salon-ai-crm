@@ -8,15 +8,10 @@ on:
   workflow_dispatch:
 
 env:
-  # Cloudflare configuration
   CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-  # Node version
   NODE_VERSION: '20'
 
 jobs:
-  # ============================================
-  # LINT & TYPE CHECK
-  # ============================================
   lint-and-typecheck:
     name: Lint & Type Check
     runs-on: ubuntu-latest
@@ -45,9 +40,6 @@ jobs:
       - name: Run typecheck
         run: pnpm typecheck
 
-  # ============================================
-  # TEST
-  # ============================================
   test:
     name: Run Tests
     runs-on: ubuntu-latest
@@ -73,9 +65,6 @@ jobs:
       - name: Run tests
         run: pnpm test
 
-  # ============================================
-  # BUILD WORKER
-  # ============================================
   build-worker:
     name: Build Worker
     runs-on: ubuntu-latest
@@ -109,9 +98,6 @@ jobs:
           path: apps/worker/dist/
           retention-days: 1
 
-  # ============================================
-  # BUILD DASHBOARD
-  # ============================================
   build-dashboard:
     name: Build Dashboard
     runs-on: ubuntu-latest
@@ -145,9 +131,6 @@ jobs:
           path: apps/dashboard/dist/
           retention-days: 1
 
-  # ============================================
-  # DEPLOY WORKER (Cloudflare Workers)
-  # ============================================
   deploy-worker:
     name: Deploy Worker to Cloudflare
     runs-on: ubuntu-latest
@@ -173,24 +156,20 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
           workingDirectory: apps/worker
-          # Environment variables for the Worker
-          env:
-            OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-            EVOLUTION_API_KEY: ${{ secrets.EVOLUTION_API_KEY }}
-            EVOLUTION_API_URL: ${{ secrets.EVOLUTION_API_URL }}
-            EVOLUTION_INSTANCE: ${{ secrets.EVOLUTION_INSTANCE }}
-            WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
-            JWT_SECRET: ${{ secrets.JWT_SECRET }}
-            ADMIN_PHONE: ${{ secrets.ADMIN_PHONE }}
-            APP_URL: ${{ secrets.APP_URL }}
-            TIMEZONE: America/Sao_Paulo
-            OPENAI_MODEL: gpt-4o-mini
-            OPENAI_TEMPERATURE: "0.3"
-            OPENAI_MAX_TOKENS: "500"
+          env: |
+            OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}
+            EVOLUTION_API_KEY=${{ secrets.EVOLUTION_API_KEY }}
+            EVOLUTION_API_URL=${{ secrets.EVOLUTION_API_URL }}
+            EVOLUTION_INSTANCE=${{ secrets.EVOLUTION_INSTANCE }}
+            WEBHOOK_SECRET=${{ secrets.WEBHOOK_SECRET }}
+            JWT_SECRET=${{ secrets.JWT_SECRET }}
+            ADMIN_PHONE=${{ secrets.ADMIN_PHONE }}
+            APP_URL=${{ secrets.APP_URL }}
+            TIMEZONE=America/Sao_Paulo
+            OPENAI_MODEL=gpt-4o-mini
+            OPENAI_TEMPERATURE=0.3
+            OPENAI_MAX_TOKENS=500
 
-  # ============================================
-  # DEPLOY DASHBOARD (Cloudflare Pages)
-  # ============================================
   deploy-dashboard:
     name: Deploy Dashboard to Cloudflare Pages
     runs-on: ubuntu-latest
@@ -217,13 +196,9 @@ jobs:
           projectName: salon-crm
           directory: apps/dashboard/dist
           branch: main
-          # Environment variables for the Pages build
           env:
             VITE_API_URL: ${{ secrets.APP_URL }}/api
 
-  # ============================================
-  # NOTIFY ON FAILURE
-  # ============================================
   notify-failure:
     name: Notify Failure
     runs-on: ubuntu-latest
@@ -237,5 +212,3 @@ jobs:
           echo "Commit: ${{ github.sha }}"
           echo "Workflow: ${{ github.workflow }}"
           echo "Run: ${{ github.run_id }}"
-          # Add Slack/Discord/Email notification here if needed
-          # Example: curl -X POST -H 'Content-type: application/json' --data '{"text":"Deployment failed!"}' $SLACK_WEBHOOK_URL
