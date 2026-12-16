@@ -1,0 +1,43 @@
+{
+  "name": "salon-ai-crm",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CRM com IA para salão de manicure - Monorepo",
+  "scripts": {
+    "dev:worker": "pnpm --filter worker dev",
+    "dev:dashboard": "pnpm --filter dashboard dev",
+    "dev": "pnpm run dev:worker & pnpm run dev:dashboard",
+    "build:worker": "pnpm --filter worker build",
+    "build:dashboard": "pnpm --filter dashboard build",
+    "build": "pnpm run build:worker && pnpm run build:dashboard",
+    "deploy:worker": "pnpm --filter worker deploy",
+    "deploy:dashboard": "pnpm --filter dashboard deploy",
+    "deploy": "pnpm run deploy:worker && pnpm run deploy:dashboard",
+    "db:generate": "pnpm --filter worker db:generate",
+    "db:migrate": "pnpm --filter worker db:migrate",
+    "db:migrate:local": "pnpm --filter worker db:migrate:local",
+    "db:studio": "pnpm --filter worker db:studio",
+    "lint": "pnpm --filter worker lint && pnpm --filter dashboard lint",
+    "typecheck": "pnpm --filter worker typecheck && pnpm --filter dashboard typecheck",
+    "test": "pnpm --filter worker test && pnpm --filter dashboard test",
+    "clean": "pnpm --filter worker clean && pnpm --filter dashboard clean"
+  },
+  "keywords": [
+    "crm",
+    "salon",
+    "manicure",
+    "ai",
+    "whatsapp",
+    "cloudflare"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "typescript": "^5.5.0"
+  },
+  "packageManager": "pnpm@9.6.0",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

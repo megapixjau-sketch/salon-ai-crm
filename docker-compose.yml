@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  # Evolution API - WhatsApp Gateway
+  evolution-api:
+    image: atendai/evolution-api:v1.9.0
+    container_name: salon-evolution-api
+    ports:
+      - "8080:8080"
+    environment:
+      - AUTHENTICATION_API_KEY=${EVOLUTION_API_KEY:-sua_chave_secreta_aqui}
+      - DATABASE_CONNECTION_URI=postgresql://postgres:postgres@postgres:5432/evolution
+      - REDIS_URI=redis://redis:6379
+      - LOG_LEVEL=info
+      - CORS_ORIGIN=*
+      - DELIVERY_WEBHOOK_URL=http://host.docker.internal:8787/webhook/whatsapp
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - evolution_media:/evolution/instances
+      - evolution_logs:/evolution/logs
+    networks:
+      - salon-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # PostgreSQL para Evolution API
+  postgres:
+    image: postgres:15-alpine
+    container_name: salon-postgres
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=evolution
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - salon-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis para Evolution API (cache/sessões)
+  redis:
+    image: redis:7-alpine
+    container_name: salon-redis
+    volumes:
+      - redis_data:/data
+    networks:
+      - salon-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Cloudflare Worker local development (via wrangler)
+  # Nota: wrangler dev roda fora do docker, mas incluímos para referência
+  # worker:
+  #   build:
+  #     context: ./apps/worker
+  #     dockerfile: Dockerfile.worker
+  #   ports:
+  #     - "8787:8787"
+  #   environment:
+  #     - EVOLUTION_API_URL=http://evolution-api:8080
+  #     - EVOLUTION_API_KEY=${EVOLUTION_API_KEY}
+  #     - EVOLUTION_INSTANCE=salon-crm
+  #   depends_on:
+  #     - evolution-api
+  #   volumes:
+  #     - ./apps/worker:/app
+  #   networks:
+  #     - salon-network
+
+volumes:
+  evolution_media:
+  evolution_logs:
+  postgres_data:
+  redis_data:
+
+networks:
+  salon-network:
+    driver: bridge
