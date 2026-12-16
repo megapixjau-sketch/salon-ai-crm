@@ -1,0 +1,158 @@
+# ============================================
+# SALON AI CRM - .gitignore
+# ============================================
+
+# ============================================
+# DEPENDENCIES
+# ============================================
+node_modules/
+.pnp
+.pnp.js
+
+# ============================================
+# BUILD OUTPUTS
+# ============================================
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# ============================================
+# ENVIRONMENT FILES
+# ============================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+
+# ============================================
+# IDE / EDITOR
+# ============================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+
+# ============================================
+# OS FILES
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ============================================
+# LOGS
+# ============================================
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# ============================================
+# TEST COVERAGE
+# ============================================
+coverage/
+.nyc_output/
+.nyc_output/
+
+# ============================================
+# CACHE
+# ============================================
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+.tsbuildinfo
+
+# ============================================
+# CLOUDFLARE / WRANGLER
+# ============================================
+.wrangler/
+.wrangler-state/
+.cloudflare/
+*.cf-*.json
+
+# ============================================
+# DOCKER
+# ============================================
+.docker/
+docker-compose.override.yml
+docker-compose.local.yml
+
+# ============================================
+# DATABASE
+# ============================================
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.d1
+
+# ============================================
+# TEMP FILES
+# ============================================
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# ============================================
+# ENVIRONMENT / SECRETS
+# ============================================
+.env
+.env.*
+!.env.example
+!.env.example.local
+
+# ============================================
+# PACKAGE MANAGER
+# ============================================
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# ============================================
+# MISC
+# ============================================
+*.pem
+*.key
+*.crt
+*.cert
+*.p12
+*.pfx
+
+# ============================================
+# EDITOR SPECIFIC
+# ============================================
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+*.iml
+*.ipr
+*.iws
+
+# ============================================
+# VERCEL / NETLIFY / OTHER
+# ============================================
+.vercel
+.netlify
+.serverless

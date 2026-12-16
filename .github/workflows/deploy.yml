@@ -1,0 +1,241 @@
+name: Deploy to Cloudflare
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  # Cloudflare configuration
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  # Node version
+  NODE_VERSION: '20'
+
+jobs:
+  # ============================================
+  # LINT & TYPE CHECK
+  # ============================================
+  lint-and-typecheck:
+    name: Lint & Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 9
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run lint
+        run: pnpm lint
+
+      - name: Run typecheck
+        run: pnpm typecheck
+
+  # ============================================
+  # TEST
+  # ============================================
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 9
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run tests
+        run: pnpm test
+
+  # ============================================
+  # BUILD WORKER
+  # ============================================
+  build-worker:
+    name: Build Worker
+    runs-on: ubuntu-latest
+    needs: [lint-and-typecheck, test]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 9
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Worker
+        run: pnpm --filter worker build
+
+      - name: Upload Worker artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: worker-dist
+          path: apps/worker/dist/
+          retention-days: 1
+
+  # ============================================
+  # BUILD DASHBOARD
+  # ============================================
+  build-dashboard:
+    name: Build Dashboard
+    runs-on: ubuntu-latest
+    needs: [lint-and-typecheck, test]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 9
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Dashboard
+        run: pnpm --filter dashboard build
+
+      - name: Upload Dashboard artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-dist
+          path: apps/dashboard/dist/
+          retention-days: 1
+
+  # ============================================
+  # DEPLOY WORKER (Cloudflare Workers)
+  # ============================================
+  deploy-worker:
+    name: Deploy Worker to Cloudflare
+    runs-on: ubuntu-latest
+    needs: build-worker
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download Worker artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: worker-dist
+          path: apps/worker/dist/
+
+      - name: Deploy Worker to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+          workingDirectory: apps/worker
+          # Environment variables for the Worker
+          env:
+            OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+            EVOLUTION_API_KEY: ${{ secrets.EVOLUTION_API_KEY }}
+            EVOLUTION_API_URL: ${{ secrets.EVOLUTION_API_URL }}
+            EVOLUTION_INSTANCE: ${{ secrets.EVOLUTION_INSTANCE }}
+            WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+            JWT_SECRET: ${{ secrets.JWT_SECRET }}
+            ADMIN_PHONE: ${{ secrets.ADMIN_PHONE }}
+            APP_URL: ${{ secrets.APP_URL }}
+            TIMEZONE: America/Sao_Paulo
+            OPENAI_MODEL: gpt-4o-mini
+            OPENAI_TEMPERATURE: "0.3"
+            OPENAI_MAX_TOKENS: "500"
+
+  # ============================================
+  # DEPLOY DASHBOARD (Cloudflare Pages)
+  # ============================================
+  deploy-dashboard:
+    name: Deploy Dashboard to Cloudflare Pages
+    runs-on: ubuntu-latest
+    needs: build-dashboard
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download Dashboard artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: dashboard-dist
+          path: apps/dashboard/dist/
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: salon-crm
+          directory: apps/dashboard/dist
+          branch: main
+          # Environment variables for the Pages build
+          env:
+            VITE_API_URL: ${{ secrets.APP_URL }}/api
+
+  # ============================================
+  # NOTIFY ON FAILURE
+  # ============================================
+  notify-failure:
+    name: Notify Failure
+    runs-on: ubuntu-latest
+    needs: [lint-and-typecheck, test, build-worker, build-dashboard, deploy-worker, deploy-dashboard]
+    if: failure()
+    steps:
+      - name: Send failure notification
+        run: |
+          echo "❌ Deployment failed!"
+          echo "Repository: ${{ github.repository }}"
+          echo "Commit: ${{ github.sha }}"
+          echo "Workflow: ${{ github.workflow }}"
+          echo "Run: ${{ github.run_id }}"
+          # Add Slack/Discord/Email notification here if needed
+          # Example: curl -X POST -H 'Content-type: application/json' --data '{"text":"Deployment failed!"}' $SLACK_WEBHOOK_URL
