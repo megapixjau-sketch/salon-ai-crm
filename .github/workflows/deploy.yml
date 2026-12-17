@@ -196,8 +196,8 @@ jobs:
           projectName: salon-crm
           directory: apps/dashboard/dist
           branch: main
-          env:
-            VITE_API_URL: ${{ secrets.APP_URL }}/api
+        env:
+          VITE_API_URL: ${{ secrets.APP_URL }}/api
 
   notify-failure:
     name: Notify Failure
