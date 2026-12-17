@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Plus, Search, Filter, DollarSign, CreditCard, Wallet, TrendingUp, Download, Calendar, Filter as FilterIcon } from 'lucide-react';
-import { api } from '../../services/api';
+import { api } from '../services/api';
 import { toast } from 'sonner';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
@@ -14,7 +14,6 @@ import { Card } from '../components/ui/Card';
 import { formatPriceCents } from '@salon-crm/shared/validators/service';
 
 export function FinanceiroPage() {
-  const queryClient = useQueryClient();
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState<'all' | 'revenue' | 'expense' | 'commission_payout'>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
@@ -445,30 +444,3 @@ function TransactionRow({ transaction, onDelete }: any) {
     </div>
   );
 }
-
-// Helper functions
-import { Search, DollarSign, Wallet, TrendingUp, CreditCard, Download, Calendar, Filter } from 'lucide-react';
-import { formatPriceCents } from '@salon-crm/shared/validators/service';
-import { api } from '../../services/api';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Modal } from '../components/ui/Modal';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
-
-const [searchTerm, setSearchTerm] = useState('');
-const [typeFilter, setTypeFilter] = useState<'all' | 'revenue' | 'expense' | 'commission_payout'>('all');
-const [categoryFilter, setCategoryFilter] = useState<string>('all');
-const [paymentMethodFilter, setPaymentMethodFilter] = useState<string>('all');
-const [page, setPage] = useState(1);
-const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-const [formData, setFormData] = useState({...});
-
-const handleSubmit = async (e: React.FormEvent) => { e.preventDefault(); ... };
-const handleDelete = (id: string) => { if (confirm(...)) deleteTransactionMutation.mutate(id); };
-const resetForm = () => setFormData({...});
-
-const typeLabels = { revenue: 'Receita', expense: 'Despesa', commission_payout: 'Comissão' };
-const typeColors: Record<string, string> = { revenue: 'success', expense: 'danger', commission_payout: 'warning' };
-
-const clientsData = useQuery({ queryKey: ['clients', 'all'], queryFn: () => api.getClients({ limit: 500 }) });
-const professionalsData = useQuery({ queryKey: ['professionals'], queryFn: () => api.getProfessionals() });

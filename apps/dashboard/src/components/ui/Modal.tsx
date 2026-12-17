@@ -103,7 +103,7 @@ interface ConfirmModalProps {
   message: string;
   confirmText?: string;
   cancelText?: string;
-  variant?: 'danger' | 'primary';
+  variant?: 'destructive' | 'primary';
   isLoading?: boolean;
 }
 
@@ -115,7 +115,7 @@ export function ConfirmModal({
   message,
   confirmText = 'Confirmar',
   cancelText = 'Cancelar',
-  variant = 'danger',
+  variant = 'destructive',
   isLoading = false,
 }: ConfirmModalProps) {
   return (

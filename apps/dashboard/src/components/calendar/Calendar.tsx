@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, eachDayOfInterval, addDays, addWeeks, subWeeks, isSameDay, isSameMonth, isToday, addMonths, subMonths } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { ChevronLeft, ChevronRight, Today, Calendar as CalendarIcon, Clock, User, MoreVertical } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CalendarDays, Calendar as CalendarIcon, Clock, User, MoreVertical } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
 import { Card } from '../ui/Card';
@@ -98,7 +98,7 @@ export function Calendar({
           </div>
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" onClick={goToToday}>
-              <Today className="w-4 h-4 mr-1" /> Hoje
+              <CalendarDays className="w-4 h-4 mr-1" /> Hoje
             </Button>
             <Button variant="outline" size="sm" onClick={() => onViewChange?.('week')}>
               Semana
@@ -200,7 +200,7 @@ export function Calendar({
           </div>
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" onClick={goToToday}>
-              <Today className="w-4 h-4 mr-1" /> Hoje
+              <CalendarDays className="w-4 h-4 mr-1" /> Hoje
             </Button>
             <Button variant="outline" size="sm" onClick={() => onViewChange?.('month')}>
               Mês
@@ -317,7 +317,7 @@ export function Calendar({
           </div>
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" onClick={goToToday}>
-              <Today className="w-4 h-4 mr-1" /> Hoje
+              <CalendarDays className="w-4 h-4 mr-1" /> Hoje
             </Button>
             <Button variant="outline" size="sm" onClick={() => onViewChange?.('week')}>
               Semana
@@ -393,7 +393,6 @@ export function Calendar({
 // HELPERS
 // ============================================
 
-const ptBR = require('date-fns/locale/ptBR');
 
 function getStatusColor(status: string): string {
   switch (status) {

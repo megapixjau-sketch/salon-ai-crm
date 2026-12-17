@@ -138,6 +138,17 @@ pnpm deploy:worker
 pnpm deploy:dashboard
 ```
 
+### Cloudflare Pages build settings
+
+For a Git-connected Pages project, configure:
+
+- **Root directory:** `/`
+- **Build command:** `pnpm --filter @salon-crm/dashboard build`
+- **Build output directory:** `apps/dashboard/dist`
+- **Package manager:** pnpm 9 (the repository pins `pnpm@9.6.0`)
+
+Keep the repository root as the build root so pnpm can resolve the workspace and the dashboard's shared package. The dashboard build runs Vite directly; TypeScript diagnostics are available separately with `pnpm --filter @salon-crm/dashboard typecheck`.
+
 ## 📊 Stack Tecnológica
 
 | Camada | Tecnologia |

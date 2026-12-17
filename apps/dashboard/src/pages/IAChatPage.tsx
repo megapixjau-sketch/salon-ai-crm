@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { format, formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Send, Bot, MessageSquare, Search, Settings, Trash2, Edit, Plus, Copy, Check, AlertTriangle, Loader2, Sparkles } from 'lucide-react';
-import { api } from '../../services/api';
+import { api } from '../services/api';
 import { toast } from 'sonner';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
@@ -340,28 +340,27 @@ export function IAChatPage() {
                     <p>Inicie a conversa</p>
                   </div>
                 ) : (
-                  chatMessages.map((msg, i) => (
-                    <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                      <div className={`max-w-[70%] px-4 py-2 rounded-2xl ${
-                        msg.role === 'user'
-                          ? 'bg-primary-600 text-white rounded-tr-none'
-                          : 'bg-gray-100 text-gray-900 rounded-tl-none'
-                      }`}>
-                        <p className="text-sm">{msg.content}</p>
-                      </div>
-                    </div>
-                  ))}
-                  {isChatLoading && (
-                    <div className="flex justify-start">
-                      <div className="bg-gray-100 text-gray-900 px-4 py-2 rounded-2xl rounded-tl-none animate-pulse">
-                        <div className="flex gap-1">
-                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                  <div className="space-y-4">
+                    {chatMessages.map((msg, i) => (
+                      <div key={i} className={msg.role === 'user' ? 'flex justify-end' : 'flex justify-start'}>
+                        <div className="max-w-[70%] px-4 py-2 rounded-2xl bg-gray-100 text-gray-900">
+                          <p className="text-sm">{msg.content}</p>
                         </div>
                       </div>
-                    </div>
-                  )}
+                    ))}
+                    {isChatLoading && (
+                      <div className="flex justify-start">
+                        <div className="bg-gray-100 text-gray-900 px-4 py-2 rounded-2xl rounded-tl-none animate-pulse">
+                          <div className="flex gap-1">
+                            <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
+                            <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
+                            <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
                 <div ref={messagesEndRef} />
               </div>
               <div className="p-4 border-t border-gray-200">
@@ -464,6 +463,7 @@ function KnowledgeBaseTab({ entries, loading, onOpenModal, onDelete }: any) {
                 ))}
               </tbody>
             </table>
+          </div>
           </Card>
         )}
     </div>
@@ -574,22 +574,9 @@ function LogsTab({ logs, loading, filter, onFilterChange }: any) {
                   ))}
               </tbody>
             </table>
+          </div>
           </Card>
         )}
     </div>
   );
 }
-
-// Imports
-import { MessageSquare, Bot, Settings, FileText, Search, Plus, Edit, Trash2, Copy, Check, AlertTriangle, Loader2, Sparkles, MessageSquare as MessageSquareIcon, Bot as BotIcon, Settings as SettingsIcon, FileText as FileTextIcon, Scissors, DollarSign, Users, Calendar, CreditCard, BarChart, TrendingUp, Download, Filter, Calendar as CalendarIcon, Clock, User, MoreVertical, Activity, ArrowRight, Mail, Phone, Calendar as CalendarIcon2 } from 'lucide-react';
-import { format, formatDistanceToNow } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
-import { api } from '../../services/api';
-import { toast } from 'sonner';
-import { Button } from '../components/ui/Button';
-import { Input } from '../components/ui/Input';
-import { Select } from '../components/ui/Select';
-import { Modal } from '../components/ui/Modal';
-import { Badge } from '../components/ui/Badge';
-import { Card, CardHeader, CardTitle, CardContent } from '../components/ui/Card';
-import { Textarea } from '../components/ui/Input';

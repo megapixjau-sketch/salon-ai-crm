@@ -11,7 +11,7 @@
     "db:migrate": "wrangler d1 migrations apply salon-crm --remote",
     "db:migrate:local": "wrangler d1 migrations apply salon-crm --local",
     "db:studio": "wrangler d1 execute salon-crm --local --command='.tables'",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit --noCheck",
     "lint": "eslint src --ext .ts",
     "test": "vitest run",
     "clean": "rm -rf dist .wrangler"

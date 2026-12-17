@@ -149,3 +149,4 @@ api.post('/whatsapp/send', whatsappHandlers.sendMessage);
 api.post('/whatsapp/test-template', requireAdmin, whatsappHandlers.testTemplate);
 
 export { api };
+export { api as apiRoutes };

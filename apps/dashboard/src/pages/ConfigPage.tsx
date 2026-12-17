@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Save, RotateCcw, Download, Upload, Trash2, Shield, Bell, Calendar, MapPin, Phone, Mail, Key, Globe, Palette, CreditCard, Users, Bot, Settings, Loader2, Eye, EyeOff } from 'lucide-react';
-import { api } from '../../services/api';
+import { api } from '../services/api';
 import { toast } from 'sonner';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';

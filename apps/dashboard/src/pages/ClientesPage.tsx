@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Plus, Search, Filter, User, Mail, Phone, Calendar, MoreVertical, Edit, Trash2, Activity, ArrowRight } from 'lucide-react';
-import { api } from '../../services/api';
+import { api } from '../services/api';
 import { toast } from 'sonner';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
@@ -171,7 +171,7 @@ export function ClientesPage() {
               <Select.Option value="active">Ativos</Select.Option>
               <Select.Option value="inactive">Inativos</Select.Option>
               <Select.Option value="birthday">Aniversariantes</Select.Option>
-              <Select.Option value="inactive_45d">Inativos > 45 dias</Select.Option>
+              <Select.Option value="inactive_45d">Inativos &gt; 45 dias</Select.Option>
             </Select>
             <Select value={sortBy} onValueChange={setSortBy} className="w-40">
               <Select.Option value="name">Nome</Select.Option>
@@ -332,7 +332,7 @@ function ClientCard({ client, onEdit, onDelete }: any) {
           <Button variant="ghost" size="sm" onClick={() => onEdit(client)}><Edit className="w-4 h-4" /></Button>
           <Button variant="ghost" size="sm" className="text-red-600 hover:text-red-700" onClick={() => onDelete(client.id)}><Trash2 className="w-4 h-4" /></Button>
         </div>
-      </Card>
-    );
+      </div>
+    </Card>
   );
 }

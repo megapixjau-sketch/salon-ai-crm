@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { format, isSameDay } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { Plus, Search, Filter, Calendar, ChevronLeft, ChevronRight, Today } from 'lucide-react';
-import { api } from '../../services/api';
+import { Plus, Search, Filter, Calendar, ChevronLeft, ChevronRight, CalendarDays } from 'lucide-react';
+import { api } from '../services/api';
 import { toast } from 'sonner';
 import { Calendar } from '../components/calendar/Calendar';
 import { AppointmentModal } from '../components/appointments/AppointmentModal';
@@ -192,7 +192,7 @@ export function AgendaPage() {
         </div>
         <div className="flex items-center gap-3">
           <Button variant="outline" size="sm" onClick={goToToday}>
-            <Today className="w-4 h-4 mr-1" /> Hoje
+            <CalendarDays className="w-4 h-4 mr-1" /> Hoje
           </Button>
           <Button onClick={openCreateModal}>
             <Plus className="w-4 h-4 mr-2" />
@@ -263,7 +263,6 @@ export function AgendaPage() {
           onDateSelect={handleDateSelect}
           onAppointmentClick={handleAppointmentClick}
           onCreateAppointment={openCreateModal}
-          professionals={professionals?.data || []}
         />
       </div>
 

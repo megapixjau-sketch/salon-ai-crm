@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { formatPriceCents } from '@salon-crm/shared/validators/service';
 import { Plus, Search, Filter, Scissors, Trash2, Edit, Eye, Loader2 } from 'lucide-react';
-import { api } from '../../services/api';
+import { api } from '../services/api';
 import { toast } from 'sonner';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
@@ -13,7 +13,6 @@ import { Badge } from '../components/ui/Badge';
 import { Card } from '../components/ui/Card';
 
 export function ServicosPage() {
-  const queryClient = useQueryClient();
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [activeFilter, setActiveFilter] = useState<'all' | 'true' | 'false'>('all');
@@ -413,73 +412,4 @@ function closeModal() {
   setIsModalOpen(false);
   setIsCreateModalOpen(false);
   resetForm();
-}
-
-// Imports and helpers
-import { useState, useEffect } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { formatPriceCents } from '@salon-crm/shared/validators/service';
-import { api } from '../../services/api';
-import { toast } from 'sonner';
-import { Button } from '../components/ui/Button';
-import { Input } from '../components/ui/Input';
-import { Select } from '../components/ui/Select';
-import { Textarea } from '../components/ui/Input';
-import { Modal } from '../components/ui/Modal';
-import { Badge } from '../components/ui/Badge';
-import { Card } from '../components/ui/Card';
-import { Scissors, Search, Trash2, Edit, Eye, Loader2 } from 'lucide-react';
-import { formatPriceCents } from '@salon-crm/shared/validators/service';
-
-const [searchTerm, setSearchTerm] = useState('');
-const [categoryFilter, setCategoryFilter] = useState<string>('all');
-const [activeFilter, setActiveFilter] = useState<'all' | 'true' | 'false'>('all');
-const [page, setPage] = useState(1);
-const [selectedService, setSelectedService] = useState<any>(null);
-const [isModalOpen, setIsModalOpen] = useState(false);
-const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-const [formData, setFormData] = useState({...});
-
-const { data: professionals } = useQuery({ queryKey: ['professionals'], queryFn: () => api.getProfessionals() });
-
-const deleteServiceMutation = useMutation({...});
-const createServiceMutation = useMutation({...});
-const updateServiceMutation = useMutation({...});
-
-const categoryLabels = { manicure: 'Manicure', pedicure: 'Pedicure', alongamento: 'Alongamento', design: 'Design', outro: 'Outro' };
-const categoryColors = { manicure: 'primary', pedicure: 'pink', alongamento: 'amber', design: 'green', outro: 'gray' };
-
-function getCategoryColor(category: string): string {
-  const colors = { primary: 'bg-primary-500', pink: 'bg-pink-500', amber: 'bg-amber-500', green: 'bg-green-500', gray: 'bg-gray-500' };
-  return colors[categoryColors[category] as keyof typeof colors] || 'bg-gray-500';
-}
-
-function handleDelete(id: string) {
-  if (confirm('Tem certeza? Serviços com agendamentos futuros serão apenas inativados.')) {
-    deleteServiceMutation.mutate(id);
-  }
-}
-
-function closeModal() {
-  setSelectedService(null);
-  setIsModalOpen(false);
-  setIsCreateModalOpen(false);
-  resetForm();
-}
-
-function resetForm() {
-  setFormData({
-    name: '',
-    description: '',
-    duration_min: 60,
-    price_cents: 0,
-    category: 'manicure',
-    professional_ids: [],
-    color: getDefaultColorForCategory('manicure'),
-  });
-}
-
-function getDefaultColorForCategory(category: string): string {
-  const colors = { manicure: '#8B5CF6', pedicure: '#EC4899', alongamento: '#F59E0B', design: '#10B981', outro: '#6B7280' };
-  return colors[category as keyof typeof colors] || colors.manicure;
 }

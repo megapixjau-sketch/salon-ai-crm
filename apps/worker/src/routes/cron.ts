@@ -172,3 +172,4 @@ cron.get('/health', (c) => {
 });
 
 export { cron };
+export { cron as cronRoutes };

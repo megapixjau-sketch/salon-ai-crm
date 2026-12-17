@@ -4,8 +4,9 @@ export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElemen
   label?: string;
   error?: string;
   helperText?: string;
-  options: Array<{ value: string; label: string }>;
+  options?: Array<{ value: string; label: string }>;
   placeholder?: string;
+  onValueChange?: (value: string) => void;
 }
 
 export function Select({
@@ -16,6 +17,9 @@ export function Select({
   options,
   placeholder,
   id,
+  onValueChange,
+  onChange,
+  children,
   ...props
 }: SelectProps) {
   const selectId = id || label?.toLowerCase().replace(/\s+/g, '-');
@@ -32,6 +36,10 @@ export function Select({
         className={`input appearance-none bg-white ${error ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''} ${className}`}
         aria-invalid={error ? 'true' : 'false'}
         aria-describedby={error ? `${selectId}-error` : helperText ? `${selectId}-helper` : undefined}
+        onChange={(event) => {
+          onChange?.(event);
+          onValueChange?.(event.target.value);
+        }}
         {...props}
       >
         {placeholder && (
@@ -39,7 +47,8 @@ export function Select({
             {placeholder}
           </option>
         )}
-        {options.map((option) => (
+        {children}
+        {options?.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}
           </option>
@@ -158,4 +167,12 @@ export function MultiSelect({
       )}
     </div>
   );
+}
+
+export function SelectOption(props: React.OptionHTMLAttributes<HTMLOptionElement>) {
+  return <option {...props} />;
+}
+
+export namespace Select {
+  export const Option = SelectOption;
 }

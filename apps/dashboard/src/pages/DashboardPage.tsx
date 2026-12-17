@@ -8,12 +8,12 @@ import {
   DollarSign,
   Star,
   AlertCircle,
-  Birthday,
+  Cake,
   Clock,
   TrendingUp,
   ExternalLink,
 } from 'lucide-react';
-import { api } from '../../services/api';
+import { api } from '../services/api';
 import { toast } from 'sonner';
 import {
   Card,
@@ -83,7 +83,7 @@ export function DashboardPage() {
 
   const alertIcons: Record<string, React.ComponentType<{ className?: string }>> = {
     warning: AlertCircle,
-    info: Birthday,
+    info: Cake,
     success: TrendingUp,
   };
 
@@ -182,7 +182,9 @@ export function DashboardPage() {
                       alert.type === 'success' ? 'bg-green-100 text-green-600' :
                       'bg-blue-100 text-blue-600'
                     }`}>
-                      <alertIcons[alert.type] className="w-4 h-4" />
+                      {alert.type === 'warning' ? <AlertCircle className="w-4 h-4" /> :
+                        alert.type === 'success' ? <TrendingUp className="w-4 h-4" /> :
+                        <Cake className="w-4 h-4" />}
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm text-gray-900">{alert.message}</p>
@@ -241,7 +243,7 @@ export function DashboardPage() {
       {/* Quick Stats Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatItem
-          icon={Birthday}
+          icon={Cake}
           label="Aniversariantes hoje"
           value={alerts?.data?.find((a: any) => a.message.includes('aniversário'))?.message.match(/\d+/)?.[0] || '0'}
           color="text-pink-600"
@@ -254,12 +256,12 @@ export function DashboardPage() {
         />
         <StatItem
           icon={Users}
-          label="Inativos > 45 dias"
+          label="Inativos &gt; 45 dias"
           value={alerts?.data?.find((a: any) => a.message.includes('inativ'))?.message.match(/\d+/)?.[0] || '0'}
           color="text-blue-600"
         />
         <StatItem
-          icon=TrendingUp
+          icon={TrendingUp}
           label="Comissões pendentes"
           value={alerts?.data?.find((a: any) => a.message.includes('comiss'))?.message.match(/R\$ ([\d.,]+)/)?.[1] || '0'}
           color="text-green-600"

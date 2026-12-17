@@ -29,6 +29,32 @@ import type {
   DayViewData,
 } from './database';
 
+export type {
+  Appointment,
+  AppointmentStatus,
+  AppointmentWithDetails,
+  Client,
+  ClientWithStats,
+  Professional,
+  ProfessionalWithStats,
+  Service,
+  Transaction,
+  DashboardStats,
+  PaginationParams,
+  PaginatedResponse,
+  DateRangeParams,
+  AppointmentFilters,
+  ClientFilters,
+  FinanceFilters,
+  RevenueReport,
+  OccupancyReport,
+  ClientReport,
+  CommissionReport,
+  WeekViewData,
+  DayViewData,
+  CalendarSlot,
+} from './database';
+
 // ============================================
 // API RESPONSE WRAPPERS
 // ============================================

@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Download, Filter, Calendar, BarChart, Users, DollarSign, Scissors, TrendingUp, FileText } from 'lucide-react';
-import { api } from '../../services/api';
+import { api } from '../services/api';
 import { toast } from 'sonner';
 import { Button } from '../components/ui/Button';
 import { Select } from '../components/ui/Select';
@@ -432,5 +432,3 @@ function KPICard({ label, value, icon: Icon, color, trend }: any) {
 import { DollarSign, Scissors, BarChart, CreditCard, Calendar, Users, UserPlus, UserMinus, UserCheck, TrendingUp, XCircle, CheckCircle, Download, Search, DollarSign as DollarSignIcon, Wallet, TrendingUp as TrendingUpIcon, FileText, Percent, Clock, CheckCircle as CheckCircleIcon, ArrowRight } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { fmt } from '../../utils/format'; // Assuming a format utility exists
-import { api } from '../../services/api';

@@ -58,6 +58,18 @@ class ApiClient {
     return data;
   }
 
+  async get(endpoint: string, options: RequestInit = {}) {
+    return this.request(endpoint, { ...options, method: 'GET' });
+  }
+
+  async post(endpoint: string, body?: unknown, options: RequestInit = {}) {
+    return this.request(endpoint, {
+      ...options,
+      method: 'POST',
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  }
+
   // ============================================
   // AUTH
   // ============================================

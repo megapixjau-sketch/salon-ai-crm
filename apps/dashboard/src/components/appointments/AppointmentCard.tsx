@@ -33,8 +33,8 @@ export function AppointmentCard({
   onComplete,
 }: AppointmentCardProps) {
   const status = statusConfig[appointment.status] || { label: appointment.status, variant: 'gray' };
-  const time = format(new Date(appointment.scheduled_at), 'HH:mm', { locale: require('date-fns/locale/ptBR') });
-  const date = format(new Date(appointment.scheduled_at), 'dd/MM', { locale: require('date-fns/locale/ptBR') });
+  const time = format(new Date(appointment.scheduled_at), 'HH:mm', { locale: ptBR });
+  const date = format(new Date(appointment.scheduled_at), 'dd/MM', { locale: ptBR });
 
   if (compact) {
     return (
@@ -71,7 +71,7 @@ export function AppointmentCard({
                   <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
-                  {format(new Date(appointment.scheduled_at), 'dd/MM/yyyy HH:mm', { locale: require('date-fns/locale/ptBR') })}
+                  {format(new Date(appointment.scheduled_at), 'dd/MM/yyyy HH:mm', { locale: ptBR })}
                 </span>
                 <span className="text-gray-300">•</span>
                 <span className="flex items-center gap-1">
