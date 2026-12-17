@@ -3,10 +3,6 @@ main = "src/index.ts"
 compatibility_date = "2024-12-01"
 compatibility_flags = ["nodejs_compat", "nodejs_compat_populate_process_env"]
 
-# ============================================
-# BINDINGS
-# ============================================
-
 # D1 Database
 [[d1_databases]]
 binding = "DB"
@@ -19,28 +15,17 @@ binding = "CACHE"
 id = "<YOUR_KV_NAMESPACE_ID>"
 preview_id = "<YOUR_KV_PREVIEW_ID>"
 
-# Assets (Dashboard estático servido pelo Worker)
-[assets]
-directory = "./dist/assets"
-binding = "ASSETS"
-not_found_handling = "single-page-application"
+# Removido assets.directory - o Worker serve a API, não o frontend
 
-# ============================================
-# CRON TRIGGERS
-# ============================================
-
+# Cron Triggers
 [triggers]
 crons = [
-  "*/15 * * * *",  # Lembretes 24h / 2h (a cada 15 min)
-  "0 9 * * *",     # Alerta manutenção + Resumo diário (09:00)
-  "0 6 * * *",     # Detecção no-show (06:00)
-  "0 9 * * 1",     # Reativação semanal (Segunda 09:00)
-  "0 0 1 * *",     # Comissões mensais (Dia 1, 00:00)
+  "*/15 * * * *",
+  "0 9 * * *",
+  "0 6 * * *",
+  "0 9 * * 1",
+  "0 0 1 * *",
 ]
-
-# ============================================
-# ENVIRONMENT VARIABLES (definidas via wrangler secret put)
-# ============================================
 
 [vars]
 ENVIRONMENT = "production"
@@ -53,11 +38,3 @@ OPENAI_MAX_TOKENS = "500"
 EVOLUTION_API_URL = "https://evolution.seu-dominio.com"
 EVOLUTION_INSTANCE = "salon-crm"
 WEBHOOK_SECRET = "<GENERATE_RANDOM_SECRET>"
-
-# ============================================
-# SECRETS (definidos via: wrangler secret put NOME)
-# ============================================
-# OPENAI_API_KEY
-# EVOLUTION_API_KEY
-# JWT_SECRET
-# EVOLUTION_WEBHOOK_SECRET
