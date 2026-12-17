@@ -1,14 +1,9 @@
-/**
- * Webhook Routes - Evolution API (WhatsApp)
- * Recebe mensagens, status de conexão, QR codes
- */
-
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import type { Bindings, Variables } from '../index';
-import { webhookRateLimiter } from '../middleware/rate-limiter';
 import { processIncomingMessage } from '../services/whatsapp-processor';
 import { handleConnectionUpdate, handleQRCodeUpdate } from '../services/whatsapp-handlers';
+import { webhookRateLimiter } from '../middleware/rate-limiter';
 
 const webhook = new Hono<{ Bindings: Bindings; Variables: Variables }>();
 
@@ -43,7 +38,6 @@ webhook.post('/whatsapp', async (c) => {
 
       case 'messages.update':
         // Mensagem atualizada (status: sent, delivered, read)
-        // Opcional: atualizar status no banco
         console.log('[Webhook] Message update:', body.data.key?.id);
         break;
 
@@ -108,7 +102,6 @@ webhook.post('/whatsapp/send', async (c) => {
   }
 
   try {
-    const { sendWhatsAppMessage } = await import('../services/whatsapp');
     const result = await sendWhatsAppMessage(c.env, {
       number,
       text,
@@ -118,7 +111,7 @@ webhook.post('/whatsapp/send', async (c) => {
 
     return c.json({ success: true, data: result });
   } catch (error) {
-    console.error('[Webhook Send] Erro:', error);
+    console.error('[WhatsApp Send] Error:', error);
     throw new HTTPException(500, { message: 'Erro ao enviar mensagem' });
   }
 });

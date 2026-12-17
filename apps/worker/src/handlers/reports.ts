@@ -1,13 +1,7 @@
-/**
- * Handlers para Relatórios
- * Faturamento, Ocupação, Clientes, Comissões
- */
-
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { z } from 'zod';
 import type { Bindings, Variables } from '../index';
-import { requireAdmin } from '../middleware/auth';
 import { ERROR_CODES } from '@salon-crm/shared/constants';
 
 const reports = new Hono<{ Bindings: Bindings; Variables: Variables }>();
@@ -143,16 +137,15 @@ export const reportHandlers = {
     let profFilter = '';
     const params: any[] = [start_date, end_date];
 
-    if (user.role === 'professional') {
-      profFilter = ' AND a.professional_id = ?';
-      params.push(user.professional_id);
-    } else if (professional_id) {
+    if (professional_id) {
       profFilter = ' AND a.professional_id = ?';
       params.push(professional_id);
+    } else if (user.role === 'professional') {
+      profFilter = ' AND a.professional_id = ?';
+      params.push(user.professional_id);
     }
 
     // Total de slots disponíveis vs preenchidos
-    // Assumindo horário de funcionamento padrão para cálculo
     const professionals = await db.prepare(`
       SELECT id, name FROM professionals WHERE active = 1 AND role = 'professional' ${profFilter ? profFilter.replace('a.', 'p.') : ''}
     `).bind(...(professional_id ? [professional_id] : user.role === 'professional' ? [user.professional_id] : [])).all();
@@ -161,7 +154,6 @@ export const reportHandlers = {
     let filledSlots = 0;
 
     for (const prof of professionals.results) {
-      // Calcular dias úteis no período para este profissional
       const daysResult = await db.prepare(`
         SELECT COUNT(DISTINCT date(scheduled_at)) as working_days
         FROM appointments
@@ -170,15 +162,12 @@ export const reportHandlers = {
         AND date(scheduled_at) BETWEEN ? AND ?
       `).bind(prof.id, start_date, end_date).first<{ working_days: number }>();
 
-      // Estimar slots: 8h/dia * 60min / 30min (slot padrão) = 16 slots/dia
-      // Ajustar conforme horário real do salão
       const estimatedSlotsPerDay = 16;
       const workingDays = daysResult?.working_days || 0;
       const profSlots = workingDays * estimatedSlotsPerDay;
 
       totalSlots += profSlots;
 
-      // Slots preenchidos
       const filled = await db.prepare(`
         SELECT COUNT(*) as count
         FROM appointments
@@ -445,9 +434,6 @@ export const reportHandlers = {
     if (!validTypes.includes(type)) {
       throw new HTTPException(400, { message: 'Tipo de relatório inválido' });
     }
-
-    // TODO: Implementar geração de CSV
-    // Por enquanto, retorna JSON que o frontend pode converter
 
     return c.json({
       success: true,
