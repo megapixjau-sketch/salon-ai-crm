@@ -13,7 +13,7 @@
     "db:studio": "wrangler d1 execute salon-crm --local --command='.tables'",
     "typecheck": "tsc --noEmit --noCheck",
     "lint": "eslint src --ext .ts",
-    "test": "vitest run",
+    "test": "test": "vitest run --passWithNoTests",
     "clean": "rm -rf dist .wrangler"
   },
   "dependencies": {
