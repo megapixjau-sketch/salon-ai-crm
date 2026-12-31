@@ -7,13 +7,12 @@ compatibility_flags = ["nodejs_compat", "nodejs_compat_populate_process_env"]
 [[d1_databases]]
 binding = "DB"
 database_name = "salon-crm-prod"
-database_id = "<YOUR_D1_DATABASE_ID>"
-
+database_id = "1fa69556-c930-45ed-ab75-771d477506e8"
 # KV Namespaces
 [[kv_namespaces]]
 binding = "CACHE"
-id = "<YOUR_KV_NAMESPACE_ID>"
-preview_id = "<YOUR_KV_PREVIEW_ID>"
+id = "a95ae52b0afe4343991d4e7865067527"
+preview_id = "72e17adb7bb247dbb9119d27e1f4fbe0"
 
 # Removido assets.directory - o Worker serve a API, não o frontend
 
@@ -37,4 +36,4 @@ OPENAI_TEMPERATURE = "0.3"
 OPENAI_MAX_TOKENS = "500"
 EVOLUTION_API_URL = "https://evolution.seu-dominio.com"
 EVOLUTION_INSTANCE = "salon-crm"
-WEBHOOK_SECRET = "<GENERATE_RANDOM_SECRET>"
+WEBHOOK_SECRET = "c0af1491483c7a7ad4ab90172c928291280b9120c2f0bd20fde526c7702f5cb9"
