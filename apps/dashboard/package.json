@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "lint": "eslint src --ext ts,tsx",
     "typecheck": "tsc --noEmit --noCheck",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
     "react": "^18.3.0",
